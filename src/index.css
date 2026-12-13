@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-latin.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-latin.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* One accent, one radius system (0), one type family pair. */
+:root {
+  --paper: #f2f2ee;
+  --surface: #fbfbf8;
+  --ink: #101217;
+  --muted: #5b5f66;
+  --line: #d3d4cd;
+  --line-strong: #7e837b;
+  --accent: #1b36d6;
+  --danger: #a3231b;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark {
+  --paper: #0c0e11;
+  --surface: #12151a;
+  --ink: #ecedea;
+  --muted: #9aa0a8;
+  --line: #252a31;
+  --line-strong: #606b78;
+  --accent: #93a2ff;
+  --danger: #ff9d95;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-success: var(--accent);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --radius-none: 0px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .shell {
+    margin-inline: auto;
+    max-width: 1200px;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 1.25rem;
+    font-size: 0.875rem;
+    transition:
+      background-color 160ms var(--ease-out),
+      color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      transform 120ms var(--ease-out);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    color: var(--accent);
+  }
+
+  .link-quiet {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--line);
+    transition: text-decoration-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+
+  .link-quiet:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 550ms var(--ease-out),
+    transform 550ms var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes loom-in {
+  from {
+    opacity: 0.7;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.loom-panel {
+  animation: loom-in 240ms var(--ease-out);
+}
+
+.loom :focus-visible {
+  outline-color: #173d2c;
+}
+
+.brief :focus-visible {
+  outline-color: #e4572e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loom-panel {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Print: the CV route becomes a clean sheet. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-page {
+    max-width: none !important;
+    padding: 0 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
+  .cv-page a {
+    color: #111 !important;
+    text-decoration: none !important;
+  }
+
+  .cv-page h1,
+  .cv-page h2,
+  .cv-page h3,
+  .cv-page .meta {
+    font-family: Arial, Helvetica, sans-serif !important;
+    letter-spacing: 0 !important;
+  }
+
+  .cv-page h1 {
+    order: -1;
+    font-size: 18pt !important;
+    font-weight: 700 !important;
+    line-height: 1.1;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase;
+    margin-top: 0 !important;
+  }
+
+  .cv-page h2 {
+    width: 100%;
+    font-size: 9.5pt !important;
+    font-weight: 700 !important;
+    color: #111 !important;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 0.8mm;
+    margin-bottom: 2mm;
+    break-after: avoid;
+  }
+
+  .cv-page h3 {
+    font-size: 9.5pt !important;
+  }
+
+  .cv-page p,
+  .cv-page li,
+  .cv-page dd,
+  .cv-page a,
+  .cv-page span {
+    font-size: 9pt !important;
+    line-height: 1.38 !important;
+  }
+
+  .cv-page .meta {
+    color: #111 !important;
+  }
+
+  .cv-page .cv-aside dt {
+    text-transform: capitalize;
+    font-weight: 600 !important;
+  }
+
+  /* Plain header: centered name, contact line, justified summary. */
+  .cv-page header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    border: 0 !important;
+    padding-bottom: 2mm !important;
+  }
+
+  .cv-page header p {
+    font-size: 9pt !important;
+  }
+
+  .cv-page header p:nth-of-type(2) {
+    text-align: justify;
+    margin-top: 3mm !important;
+  }
+
+  .cv-page header div {
+    justify-content: center !important;
+    column-gap: 0 !important;
+    row-gap: 1mm !important;
+    margin-top: 2.5mm !important;
+  }
+
+  .cv-page header div > * + *::before {
+    content: "|";
+    margin: 0 2mm;
+  }
+
+  .cv-page header svg {
+    display: none !important;
+  }
+
+  .cv-page header,
+  .cv-entry,
+  .cv-aside li {
+    border: 0 !important;
+  }
+
+  /* Single column: ATS parsers read a clean top-to-bottom order. */
+  .cv-grid {
+    display: block !important;
+    margin-top: 4mm !important;
+  }
+
+  .cv-main,
+  .cv-aside {
+    display: block !important;
+  }
+
+  .cv-aside {
+    margin-top: 5mm !important;
+  }
+
+  .cv-main > * + *,
+  .cv-aside > * + * {
+    margin-top: 3.5mm !important;
+  }
+
+  .cv-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-top: 2mm !important;
+    padding-top: 2mm !important;
+  }
+
+  .cv-aside ul,
+  .cv-aside dl {
+    margin-top: 2.5mm !important;
+  }
+
+  .cv-aside li {
+    padding-top: 1.2mm !important;
+  }
+
+  .cv-aside li + li,
+  .cv-aside dl > div + div {
+    margin-top: 1.5mm !important;
+  }
+
+  .cv-page p,
+  .cv-page li {
+    orphans: 2;
+    widows: 2;
+  }
+}
